@@ -1,0 +1,13 @@
+---
+import { brand } from '../../config/brand.ts';
+import HomePage from '../../components/HomePage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="en"
+  title={`Web Design and Local SEO for Small Businesses | ${brand.name}`}
+  description="We build clear websites and improve local visibility on Google for small businesses through web design, local SEO, and maintenance."
+>
+  <HomePage locale="en" />
+</BaseLayout>

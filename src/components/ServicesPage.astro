@@ -1,0 +1,210 @@
+---
+import type { Locale } from '../i18n/helpers.ts';
+import { getDictionary, getLocalizedPageUrl } from '../i18n/helpers.ts';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const contactUrl = getLocalizedPageUrl(locale, 'contact');
+const services = [
+  {
+    number: '01',
+    title: t.serviceWebTitle,
+    description: t.serviceWebDescription,
+    detail: t.serviceWebDetail,
+  },
+  {
+    number: '02',
+    title: t.serviceSeoTitle,
+    description: t.serviceSeoDescription,
+    detail: t.serviceSeoDetail,
+  },
+  {
+    number: '03',
+    title: t.serviceMaintenanceTitle,
+    description: t.serviceMaintenanceDescription,
+    detail: t.serviceMaintenanceDetail,
+  },
+];
+---
+
+<SiteHeader locale={locale} />
+<main id="main-content">
+  <section class="services-intro" aria-labelledby="services-page-title">
+    <p class="services-eyebrow">{t.servicesPageEyebrow}</p>
+    <h1 id="services-page-title">{t.servicesPageTitle}</h1>
+    <p class="services-description">{t.servicesPageDescription}</p>
+  </section>
+
+  <section class="services-list" aria-label={t.servicesTitle}>
+    {services.map((service) => (
+      <article class="service-card">
+        <span class="service-number" aria-hidden="true">{service.number}</span>
+        <div class="service-copy">
+          <h2>{service.title}</h2>
+          <p>{service.description}</p>
+          <p class="service-detail">{service.detail}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="services-cta" aria-labelledby="services-cta-title">
+    <div>
+      <p class="services-eyebrow">{t.contactEyebrow}</p>
+      <h2 id="services-cta-title">{t.servicesPageCtaTitle}</h2>
+    </div>
+    <a class="services-button" href={contactUrl}>{t.servicesPageCta}</a>
+  </section>
+</main>
+<SiteFooter locale={locale} />
+
+<style>
+  main {
+    overflow: hidden;
+  }
+
+  .services-intro,
+  .services-list,
+  .services-cta {
+    width: min(100% - 2rem, var(--content-width));
+    margin-inline: auto;
+  }
+
+  .services-intro {
+    max-width: 54rem;
+    padding-block: clamp(var(--space-16), 12vw, var(--space-24)) var(--space-12);
+    text-align: center;
+  }
+
+  .services-eyebrow {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  h1,
+  .services-cta h2 {
+    margin-top: var(--space-4);
+    font-size: clamp(2.4rem, 7vw, 4.8rem);
+  }
+
+  .services-description {
+    max-width: 42rem;
+    margin: var(--space-5) auto 0;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+  }
+
+  .services-list {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-20);
+  }
+
+  .service-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+    padding: clamp(var(--space-5), 5vw, var(--space-8));
+    border: 1px solid color-mix(in srgb, var(--color-wine-plum) 15%, transparent);
+    border-radius: var(--radius-large);
+    background: var(--color-white);
+  }
+
+  .service-number {
+    display: grid;
+    width: 3rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-lime-cream);
+    color: var(--color-coffee-bean);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .service-copy h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+
+  .service-copy p {
+    max-width: 48rem;
+    margin-top: var(--space-3);
+    color: var(--color-muted);
+  }
+
+  .service-copy .service-detail {
+    display: inline-block;
+    margin-top: var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
+    background: var(--color-cream);
+    color: var(--color-coffee-bean);
+    font-size: 0.9rem;
+  }
+
+  .services-cta {
+    display: flex;
+    margin-bottom: var(--space-20);
+    padding: clamp(var(--space-6), 7vw, var(--space-12));
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    border-radius: var(--radius-large);
+    background: var(--color-coffee-bean);
+    color: var(--color-white);
+  }
+
+  .services-cta .services-eyebrow {
+    color: var(--color-lime-cream);
+  }
+
+  .services-cta h2 {
+    max-width: 35rem;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  .services-button {
+    display: inline-flex;
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-5);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--color-lime-cream);
+    color: var(--color-coffee-bean);
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .services-button:hover {
+    background: var(--color-cream);
+  }
+
+  @media (max-width: 650px) {
+    .service-card {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .services-cta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .services-button {
+      width: 100%;
+      white-space: normal;
+    }
+  }
+</style>

@@ -1,13 +1,13 @@
 ---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomePage from '../../components/HomePage.astro';
+import { brand } from '../../config/brand.ts';
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>[PÁGINA INICIAL]</title>
-  </head>
-  <body>
-    <main>[PÁGINA INICIAL EN ESPAÑOL]</main>
-  </body>
-</html>
+<BaseLayout
+  locale="es"
+  title={`Diseño web y SEO local para pequeños negocios | ${brand.name}`}
+  description="Creamos sitios web claros y trabajamos la presencia local en Google para pequeños negocios. Servicios de diseño web, SEO local y mantenimiento."
+>
+  <HomePage locale="es" />
+</BaseLayout>

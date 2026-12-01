@@ -1,0 +1,13 @@
+---
+import { brand } from '../../config/brand.ts';
+import ContactPage from '../../components/ContactPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="en"
+  title={`Contact | ${brand.name}`}
+  description="Get in touch to discuss web design, local SEO, and website maintenance for your business."
+>
+  <ContactPage locale="en" />
+</BaseLayout>

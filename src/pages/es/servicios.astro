@@ -1,0 +1,13 @@
+---
+import { brand } from '../../config/brand.ts';
+import ServicesPage from '../../components/ServicesPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="es"
+  title={`Servicios de diseño web y SEO local | ${brand.name}`}
+  description="Conoce los servicios de diseño web, SEO local y mantenimiento mensual para pequeños negocios."
+>
+  <ServicesPage locale="es" />
+</BaseLayout>
