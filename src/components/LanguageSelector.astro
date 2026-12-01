@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../i18n/helpers.ts';
+import { getAlternateLocaleUrl, getDictionary } from '../i18n/helpers.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const spanishUrl = getAlternateLocaleUrl(Astro.url, 'es');
+const portugueseUrl = getAlternateLocaleUrl(Astro.url, 'pt');
+const englishUrl = getAlternateLocaleUrl(Astro.url, 'en');
+---
+
+<nav class="language-switch" aria-label={t.languageSelectorLabel}>
+  <a href={spanishUrl} lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+  <span aria-hidden="true">|</span>
+  <a href={portugueseUrl} lang="pt" aria-current={locale === 'pt' ? 'page' : undefined}>PT</a>
+  <span aria-hidden="true">|</span>
+  <a href={englishUrl} lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+</nav>
+
+<style>
+  .language-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .language-switch a {
+    padding: var(--space-1);
+    text-decoration: none;
+    color: var(--color-muted);
+  }
+
+  .language-switch a[aria-current="page"] {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.25em;
+  }
+
+  .language-switch span {
+    color: var(--color-border);
+  }
+</style>

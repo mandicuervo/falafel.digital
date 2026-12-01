@@ -1,0 +1,91 @@
+---
+import { brand } from '../config/brand.ts';
+import type { Locale } from '../i18n/helpers.ts';
+import { getDictionary, getLocalizedPageUrl } from '../i18n/helpers.ts';
+
+interface Props {
+  locale: Locale;
+  showSlogan?: boolean;
+  inverse?: boolean;
+}
+
+const { locale, showSlogan = false, inverse = false } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<a
+  class:list={['brand', inverse && 'brand--inverse']}
+  href={getLocalizedPageUrl(locale, 'home')}
+  aria-label={`${brand.name} — ${t.navHome}`}
+>
+  <svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="17" />
+    <circle class="brand-symbol-dot" cx="26" cy="13" r="4" />
+  </svg>
+  <span class="brand-copy">
+    <strong>{brand.logoText}</strong>
+    {showSlogan && <small>{brand.slogan[locale]}</small>}
+  </span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    min-width: max-content;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-coffee-bean);
+    text-decoration: none;
+  }
+
+  .brand-symbol {
+    width: 2.5rem;
+    flex: 0 0 auto;
+  }
+
+  .brand-symbol circle:first-child {
+    fill: var(--color-wine-plum);
+  }
+
+  .brand-symbol-dot {
+    fill: var(--color-lime-cream);
+  }
+
+  .brand-copy {
+    display: grid;
+    line-height: 1.2;
+  }
+
+  .brand-copy strong {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .brand-copy small {
+    max-width: 13rem;
+    margin-top: 0.18rem;
+    color: var(--color-muted);
+    font-size: 0.68rem;
+  }
+
+  .brand--inverse {
+    color: var(--color-white);
+  }
+
+  .brand--inverse .brand-copy small {
+    color: var(--color-lime-cream);
+  }
+
+  @media (max-width: 850px) {
+    .brand-copy small {
+      max-width: 10rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-copy small {
+      display: none;
+    }
+  }
+</style>

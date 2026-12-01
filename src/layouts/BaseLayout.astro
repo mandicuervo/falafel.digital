@@ -1,0 +1,97 @@
+---
+import type { Locale } from '../i18n/helpers.ts';
+import { getAlternateLocaleUrl, getDictionary } from '../i18n/helpers.ts';
+import { brand, getWhatsAppUrl } from '../config/brand.ts';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const site = Astro.site;
+const t = getDictionary(locale);
+
+if (!site) {
+  throw new Error('Set the site URL in astro.config.mjs to generate canonical URLs.');
+}
+
+const canonicalUrl = new URL(Astro.url.pathname, site);
+const pageUrl = new URL(Astro.url.pathname, site);
+const spanishUrl = new URL(getAlternateLocaleUrl(pageUrl, 'es'), site);
+const portugueseUrl = new URL(getAlternateLocaleUrl(pageUrl, 'pt'), site);
+const englishUrl = new URL(getAlternateLocaleUrl(pageUrl, 'en'), site);
+const email = brand.email[locale];
+const phone = brand.phone[locale];
+const socialProfiles = Object.values(brand.social).filter((url) =>
+  /^https?:\/\/\S+$/.test(url),
+);
+const whatsappUrl = getWhatsAppUrl(locale);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: brand.name,
+  url: site.origin,
+  description,
+  ...(email.includes('@') && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ? { email }
+    : {}),
+  ...( /^\+[1-9]\d{7,14}$/.test(phone) ? { telephone: phone } : {}),
+  ...(whatsappUrl
+    ? {
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: `+${brand.whatsapp[locale].replace(/\D/g, '')}`,
+          contactType: 'customer support',
+          url: whatsappUrl,
+        },
+      }
+    : {}),
+  ...(socialProfiles.length > 0 ? { sameAs: socialProfiles } : {}),
+};
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+const openGraphLocale = {
+  es: 'es_ES',
+  pt: 'pt_BR',
+  en: 'en_US',
+}[locale];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Nunito+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" hreflang="es" href={spanishUrl} />
+    <link rel="alternate" hreflang="pt" href={portugueseUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={spanishUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={openGraphLocale} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={structuredDataJson}></script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
+    <slot />
+    <WhatsAppButton locale={locale} />
+  </body>
+</html>

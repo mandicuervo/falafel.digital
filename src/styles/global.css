@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+
+  --color-cream: #f4f7be;
+  --color-lime-cream: #e5f77d;
+  --color-soft-fawn: #deba6f;
+  --color-wine-plum: #823038;
+  --color-coffee-bean: #1e000e;
+  --color-paper: #fffef7;
+  --color-white: #ffffff;
+  --color-muted-on-dark: var(--color-cream);
+  --color-divider-on-dark: rgb(255 255 255 / 18%);
+  --color-border-on-dark: rgb(255 255 255 / 20%);
+
+  --color-primary: var(--color-wine-plum);
+  --color-primary-contrast: var(--color-white);
+  --color-accent: var(--color-lime-cream);
+  --color-text: var(--color-coffee-bean);
+  --color-muted: #55474a;
+  --color-background: var(--color-paper);
+  --color-surface: var(--color-paper);
+  --color-border: #b6a48a;
+  --color-focus: var(--color-wine-plum);
+
+  --font-heading: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito Sans", Arial, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --radius-small: 0.375rem;
+  --radius-medium: 0.75rem;
+  --radius-large: 1.25rem;
+  --radius-pill: 999px;
+
+  --line-height-body: 1.65;
+  --line-height-heading: 1.08;
+  --content-width: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--line-height-body);
+}
+
+body {
+  min-width: 20rem;
+  margin: 0;
+  background: var(--color-background);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-block: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: var(--line-height-heading);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  transform: translateY(-200%);
+  border-radius: var(--radius-small);
+  background: var(--color-coffee-bean);
+  color: var(--color-white);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

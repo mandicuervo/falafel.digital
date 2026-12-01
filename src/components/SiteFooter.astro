@@ -1,0 +1,123 @@
+---
+import { brand } from '../config/brand.ts';
+import type { Locale } from '../i18n/helpers.ts';
+import {
+  getDictionary,
+  getLocalizedPageUrl,
+  getSectionId,
+} from '../i18n/helpers.ts';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const contactUrl = getLocalizedPageUrl(locale, 'contact');
+const servicesUrl = getLocalizedPageUrl(locale, 'services');
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <BrandLogo locale={locale} inverse />
+      <p>{t.footerDescription}</p>
+    </div>
+
+    <nav class="footer-nav" aria-label={t.footerNavigation}>
+      <h2>{t.footerNavigation}</h2>
+      <a href={servicesUrl}>{t.navServices}</a>
+      <a href={`/${locale}/#${getSectionId(locale, 'process')}`}>{t.navProcess}</a>
+      <a href={contactUrl}>{t.navContact}</a>
+    </nav>
+
+    <div class="footer-contact">
+      <h2>{t.navContact}</h2>
+      <p>{brand.email[locale]}</p>
+      <a href={contactUrl}>{t.contactActionLabel}</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {new Date().getFullYear()} {brand.name}. {t.footerRights}</p>
+    <p>{brand.slogan[locale]}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: var(--space-12) max(1rem, calc((100% - var(--content-width)) / 2)) var(--space-5);
+    background: var(--color-coffee-bean);
+    color: var(--color-white);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(8rem, 0.7fr));
+    gap: var(--space-12);
+    padding-bottom: var(--space-10);
+  }
+
+  .footer-brand > p {
+    max-width: 25rem;
+    margin-top: var(--space-4);
+    color: var(--color-muted-on-dark);
+    font-size: 0.88rem;
+  }
+
+  .footer-nav,
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .footer-nav h2,
+  .footer-contact h2 {
+    margin-bottom: var(--space-1);
+    color: var(--color-lime-cream);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-nav a,
+  .footer-contact a {
+    color: var(--color-white);
+    font-size: 0.85rem;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-contact p {
+    color: var(--color-muted-on-dark);
+    font-size: 0.82rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    padding-top: var(--space-4);
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-top: 1px solid var(--color-border-on-dark);
+    color: var(--color-muted-on-dark);
+    font-size: 0.72rem;
+  }
+
+  @media (max-width: 700px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8) var(--space-4);
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+    }
+  }
+</style>

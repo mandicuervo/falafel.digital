@@ -1,0 +1,272 @@
+---
+import type { Locale } from '../i18n/helpers.ts';
+import {
+  getDictionary,
+  getLocalizedPageUrl,
+  getSectionId,
+} from '../i18n/helpers.ts';
+import BrandLogo from './BrandLogo.astro';
+import LanguageSelector from './LanguageSelector.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const contactUrl = getLocalizedPageUrl(locale, 'contact');
+const servicesUrl = getLocalizedPageUrl(locale, 'services');
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <BrandLogo locale={locale} showSlogan />
+
+    <nav class="main-nav" aria-label={t.mainNavigationLabel}>
+      <a href={getLocalizedPageUrl(locale, 'home')}>{t.navHome}</a>
+      <a href={servicesUrl}>{t.navServices}</a>
+      <a href={`/${locale}/#${getSectionId(locale, 'process')}`}>{t.navProcess}</a>
+      <a href={contactUrl}>{t.navContact}</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-language">
+        <LanguageSelector locale={locale} />
+      </div>
+      <a class="button button--small" href={contactUrl}>{t.contactAction}</a>
+      <details class="mobile-menu">
+        <summary aria-label={t.menuLabel} title={t.menuLabel}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </summary>
+        <nav class="mobile-menu-panel" aria-label={t.mainNavigationLabel}>
+          <div class="mobile-menu-language">
+            <LanguageSelector locale={locale} />
+          </div>
+          <a href={getLocalizedPageUrl(locale, 'home')}>{t.navHome}</a>
+          <a href={servicesUrl}>{t.navServices}</a>
+          <a href={`/${locale}/#${getSectionId(locale, 'process')}`}>{t.navProcess}</a>
+          <a href={contactUrl}>{t.navContact}</a>
+          <a class="mobile-contact-link" href={contactUrl}>{t.contactAction}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-coffee-bean) 12%, transparent);
+    background: var(--color-background);
+  }
+
+  .header-inner {
+    display: flex;
+    width: min(100% - 2rem, var(--content-width));
+    min-height: 5rem;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .main-nav,
+  .header-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .main-nav {
+    gap: clamp(var(--space-3), 2vw, var(--space-6));
+  }
+
+  .main-nav a {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .main-nav a:hover,
+  .main-nav a:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .header-actions {
+    gap: var(--space-4);
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  .mobile-menu-language {
+    display: none;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-5);
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-coffee-bean);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+    background: var(--color-coffee-bean);
+    border-color: var(--color-coffee-bean);
+    color: var(--color-white);
+  }
+
+  .button--small {
+    min-height: 2.4rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 850px) {
+    .header-inner {
+      padding-block: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .main-nav {
+      order: 1;
+      width: 100%;
+      padding-block: var(--space-2);
+      justify-content: space-between;
+      overflow-x: auto;
+    }
+
+    .header-actions {
+      gap: var(--space-2);
+    }
+
+  }
+
+  @media (max-width: 760px) {
+    .header-inner {
+      min-height: 4.25rem;
+      padding-block: var(--space-2);
+      flex-wrap: nowrap;
+    }
+
+    .main-nav,
+    .header-actions > .button--small {
+      display: none;
+    }
+
+    .header-actions {
+      gap: var(--space-3);
+    }
+
+    .mobile-menu {
+      position: relative;
+      display: block;
+    }
+
+    .mobile-menu summary {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--color-coffee-bean) 12%, transparent);
+      border-radius: var(--radius-small);
+      background: var(--color-white);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-menu summary svg {
+      width: 1.15rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-width: 1.8;
+    }
+
+    .mobile-menu-panel {
+      position: absolute;
+      z-index: 4;
+      inset-block-start: calc(100% + var(--space-3));
+      inset-inline-end: 0;
+      display: grid;
+      width: min(18rem, calc(100vw - 2rem));
+      padding: var(--space-3);
+      gap: var(--space-1);
+      border: 1px solid color-mix(in srgb, var(--color-coffee-bean) 12%, transparent);
+      border-radius: var(--radius-medium);
+      background: var(--color-white);
+      box-shadow: 0 0.75rem 2rem rgb(30 0 14 / 16%);
+    }
+
+    .mobile-menu-language {
+      padding: var(--space-2) var(--space-3);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-coffee-bean) 12%, transparent);
+    }
+
+    .mobile-menu-panel a {
+      padding: var(--space-3);
+      border-radius: var(--radius-small);
+      color: var(--color-text);
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .mobile-menu-panel a:hover {
+      background: var(--color-cream);
+    }
+
+    .mobile-menu-panel .mobile-contact-link {
+      margin-top: var(--space-2);
+      background: var(--color-lime-cream);
+      font-weight: 800;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .header-inner {
+      width: min(100% - 1.25rem, var(--content-width));
+    }
+
+    .header-actions {
+      gap: var(--space-1);
+    }
+
+    .button--small {
+      min-height: 2.25rem;
+      padding-inline: var(--space-3);
+      font-size: 0.7rem;
+    }
+
+  }
+
+  @media (max-width: 360px) {
+    .header-language {
+      display: none;
+    }
+
+    .mobile-menu-language {
+      display: block;
+    }
+  }
+</style>
