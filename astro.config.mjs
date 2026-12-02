@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 const site = 'https://falafeldigital.com';
+/** @type {Record<string, string[]>} */
 const localizedPageVariants = {
   '/es/servicios/': ['/es/servicios/', '/pt/servicos/', '/en/services/'],
   '/pt/servicos/': ['/es/servicios/', '/pt/servicos/', '/en/services/'],
@@ -46,7 +47,7 @@ export default defineConfig({
     locales: ['es', 'pt', 'en'],
     routing: {
       prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      redirectToDefaultLocale: false,
     },
   },
 });
